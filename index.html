@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>U.S. Patent Analysis Dashboards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 50px 20px;
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+    }
+
+    p {
+      color: #d6e6ff;
+      font-size: 1rem;
+    }
+
+    .viz-section {
+      margin: 60px auto;
+      width: 95%;
+      max-width: 1200px;
+      background: white;
+      color: #222;
+      border-radius: 12px;
+      padding: 25px 15px 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .tableauPlaceholder {
+      width: 100%;
+    }
+
+    footer {
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #cddcff;
+      background: rgba(0,0,0,0.2);
+      margin-top: 50px;
+    }
+
+    a {
+      color: #9fd3ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .source-links {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #cddcff;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>U.S. Patent Data Analysis</h1>
+  <p>Interactive dashboards visualizing trends by class, region, and industry</p>
+
+  <div class="source-links">
+    Data from:
+    <a href="https://www.uspto.gov/web/offices/ac/ido/oeip/taf/cbsa_cls/100000cls_gd.htm" target="_blank">
+      USPTO CBSA-Class Data
+    </a>
+    |
+    <a href="https://www.uspto.gov/web/offices/ac/ido/oeip/taf/cls_cbsa/allcbsa_gd.htm" target="_blank">
+      USPTO Class-CBSA Data
+    </a>
+  </div>
+</header>
+
+<!-- DASHBOARD 5 -->
+<div class="viz-section">
+  <div class="tableauPlaceholder" id="viz1764974752842"></div>
+</div>
+
+<!-- DASHBOARD 4 -->
+<div class="viz-section">
+  <div class="tableauPlaceholder" id="viz1764974736912"></div>
+</div>
+
+<!-- DASHBOARD 3 -->
+<div class="viz-section">
+  <div class="tableauPlaceholder" id="viz1764974725191"></div>
+</div>
+
+<!-- DASHBOARD 2 -->
+<div class="viz-section">
+  <div class="tableauPlaceholder" id="viz1764974712279"></div>
+</div>
+
+<!-- DASHBOARD 1 -->
+<div class="viz-section">
+  <div class="tableauPlaceholder" id="viz1764974661136"></div>
+</div>
+
+<footer>
+  Built with Tableau Public · Hosted for free
+</footer>
+
+<script src="https://public.tableau.com/javascripts/api/viz_v1.js"></script>
+
+<script>
+function loadViz(id, workbook) {
+  var container = document.getElementById(id);
+  var vizObj = document.createElement("object");
+  vizObj.className = "tableauViz";
+  vizObj.style.width = "100%";
+  vizObj.style.height = (window.innerWidth * 0.65) + "px";
+
+  var params = {
+    host_url: "https://public.tableau.com/",
+    embed_code_version: "3",
+    toolbar: "yes",
+    animate_transition: "yes",
+    display_static_image: "yes",
+    display_spinner: "yes",
+    display_overlay: "yes",
+    display_count: "yes",
+    language: "en-US",
+    filter: "publish=yes",
+    name: workbook
+  };
+
+  for (var key in params) {
+    var p = document.createElement("param");
+    p.name = key;
+    p.value = params[key];
+    vizObj.appendChild(p);
+  }
+
+  container.appendChild(vizObj);
+}
+
+loadViz("viz1764974661136","patent_IE6600/topten");
+loadViz("viz1764974712279","patent_IE6600_category/allcategories");
+loadViz("viz1764974725191","patent_IE6600_state/state");
+loadViz("viz1764974736912","patent_IE6600_percent/percentageincrease");
+loadViz("viz1764974752842","patent_IE6600_count/count");
+</script>
+
+</body>
+</html>
